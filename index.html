@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hauskeeping Cleaning Services | Deep Clean & Housekeeping</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background-color: #f9fbfd;
+            color: #1e2b3c;
+            line-height: 1.5;
+        }
+
+        /* Header / Navigation */
+        .navbar {
+            background: white;
+            padding: 0.9rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 46px;
+            width: auto;
+            border-radius: 12px;
+        }
+
+        .logo span {
+            font-weight: 700;
+            font-size: 1.6rem;
+            letter-spacing: -0.5px;
+            color: #0047AB;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            font-weight: 500;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2a4b4a;
+            transition: color 0.2s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: #0047AB;
+        }
+
+        .btn {
+            background: #0047AB;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-block;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(30, 126, 108, 0.2);
+        }
+
+        .btn:hover {
+            background: #146355;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 20px rgba(30, 126, 108, 0.25);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #1e7e6c;
+            color: #1e7e6c;
+            box-shadow: none;
+            padding: 8px 22px;
+        }
+
+        .btn-outline:hover {
+            background: #1e7e6c;
+            color: white;
+        }
+
+        /* Hero section */
+        .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4rem 5%;
+    background: linear-gradient(135deg, #f0f9f7 0%, #ffffff 100%);
+    gap: 2rem;
+}
+
+        .hero-content {
+            flex: 1 1 400px;
+            max-width: 600px;
+        }
+
+        .hero-badge {
+            background: #d0f0ea;
+            color: #0047AB;
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.3px;
+        }
+
+        .hero-content h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #1A1A1A;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-highlight {
+            color: #0047AB;
+            border-bottom: 4px solid #b3e0d6;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #3e5f5c;
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Services grid */
+        .services {
+            padding: 4rem 5%;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0047AB;
+            margin-bottom: 0.8rem;
+        }
+
+        .section-title p {
+            color: #547a77;
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: #f8fffe;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.25s;
+            border: 1px solid #d7efea;
+            box-shadow: 0 10px 20px -8px rgba(0, 70, 60, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: #b3e0d6;
+            box-shadow: 0 24px 30px -12px rgba(30, 126, 108, 0.2);
+            background: white;
+        }
+
+        .service-img {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+            display: block;
+            background: #e2f3ef;
+        }
+
+        .service-content {
+            padding: 1.6rem 1.8rem 1.8rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .service-card h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #0047AB;
+            margin-bottom: 0.6rem;
+        }
+
+        .service-card p {
+            color: #3f6360;
+            margin-bottom: 1.3rem;
+            flex-grow: 1;
+            font-size: 0.95rem;
+        }
+
+        .service-tag {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #0047AB;
+            background: #e2f3ef;
+            padding: 5px 14px;
+            border-radius: 50px;
+            display: inline-block;
+            align-self: flex-start;
+            letter-spacing: 0.3px;
+        }
+
+        /* Why choose us */
+        .why-us {
+            padding: 3.5rem 5%;
+            background: #e6f4f1;
+            border-radius: 60px 60px 0 0;
+            margin-top: 1rem;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .feature-item {
+            flex: 1 1 180px;
+            text-align: center;
+        }
+
+        .feature-item i {
+            font-size: 2.2rem;
+            background: white;
+            padding: 1rem;
+            border-radius: 20px;
+            color: #0047AB
+;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.02);
+            margin-bottom: 1rem;
+        }
+
+        .feature-item h4 {
+            font-weight: 700;
+            color: #0d3b36;
+            margin-bottom: 0.3rem;
+        }
+
+        .feature-item p {
+            color: #3b615d;
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 4rem 5%;
+            text-align: center;
+            background: linear-gradient(135deg, #0047AB 0%, #0047AB 100%);
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            font-size: 1.1rem;
+            max-width: 550px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        .cta .btn {
+            background: white;
+            color: #146355;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            font-weight: 700;
+            padding: 14px 40px;
+        }
+
+        .cta .btn:hover {
+            background: #0047AB;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: #1A1A1A;
+            color: #b9d6d0;
+            padding: 2.5rem 5% 1.5rem;
+        }
+
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-brand .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-brand img {
+            height: 44px;
+            width: auto;
+            border-radius: 10px;
+        }
+
+        .footer-brand span {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .footer-brand p {
+            margin-top: 1rem;
+            max-width: 280px;
+            font-size: 0.95rem;
+            color: #aac7c2;
+        }
+
+        .footer-links h4 {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #b9d6d0;
+            text-decoration: none;
+            margin-bottom: 0.6rem;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: #7ac7b8;
+        }
+
+        .footer-contact p {
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-contact i {
+            color: #7ac7b8;
+            width: 18px;
+        }
+
+        .copyright {
+            border-top: 1px solid #234a44;
+            padding-top: 1.5rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #8aa9a3;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 0.8rem;
+                padding: 1rem 5%;
+            }
+
+            .nav-links {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero {
+                padding: 2.5rem 5%;
+            }
+
+            .section-title h2 {
+                font-size: 1.9rem;
+            }
+
+            .cta h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-buttons .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+/* Hero slideshow */
+.hero-slideshow {
+    position: relative;
+    width: 100%;
+    height: 360px;
+    border-radius: 40px 40px 40px 0;
+    overflow: hidden;
+    box-shadow: 0 20px 30px -10px rgba(0, 80, 70, 0.2);
+    background: #d9f0ea;
+    flex: 1 1 300px;
+}
+.hero-slideshow .slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out;
+    display: block;
+}
+
+.hero-slideshow .slide.active {
+    opacity: 1;
+}
+
+/* Small dots indicator (optional) */
+.slide-dots {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+
+.slide-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.slide-dots span.active-dot {
+    background: #ffffff;
+}
+.service-tag {
+    transition: all 0.2s ease;
+}
+
+.service-tag:hover {
+    background: #1e7e6c;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(30, 126, 108, 0.3);
+}    
+</style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="logo.jpg" alt="Hauskeeping logo">
+                <span>Hauskeeping</span>
+            </div>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#services">Services</a>
+                <a href="#why-us">Why Us</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <a href="#contact" class="btn">Book Now</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-check-circle" style="margin-right: 6px;"></i> Trusted by 500+ homes & offices
+            </div>
+            <h1>
+                <span class="hero-highlight">Hauskeeping </span> that feels like a fresh start.
+            </h1>
+            <p>
+                Professional housekeeping and deep cleaning services for homes, offices, restaurants, sofas, carpets & upholstery. We bring the sparkle back.
+            </p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn"><i class="fas fa-calendar-check" style="margin-right: 8px;"></i> Book a Clean</a>
+                <a href="#services" class="btn btn-outline">Explore Services</a>
+            </div>
+        </div>
+        <div class="hero-slideshow" id="heroSlideshow">
+    <img class="slide active" src="slide1.jpeg" alt="Cleaning service 1">
+    <img class="slide" src="slide2.jpeg" alt="Cleaning service 2">
+    <img class="slide" src="slide3.jpeg" alt="Cleaning service 3">
+    <img class="slide" src="slide4.jpeg" alt="Cleaning service 4">
+
+    <div class="slide-dots" id="slideDots">
+        <span class="active-dot" data-index="0"></span>
+        <span data-index="1"></span>
+        <span data-index="2"></span>
+        <span data-index="3"></span>
+    </div>
+</div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="section-title">
+            <h2>Everything we clean, deep down</h2>
+            <p>From daily housekeeping to specialised deep cleaning — we've got you covered.</p>
+        </div>
+        <div class="service-grid">
+            <!-- Home Deep Cleaning -->
+            <div class="service-card">
+                <img class="service-img" src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&auto=format&fit=crop&q=80" alt="Home deep cleaning">
+                <div class="service-content">
+                    <h3>Home Deep Cleaning</h3>
+                    <p>Top-to-bottom cleaning of your living spaces — kitchens, bathrooms, bedrooms, and every corner in between.</p>
+                    <a href="https://script.google.com/macros/s/AKfycbxJFnZBLVTKtnbfXhIErqm99bQn208yS-NYHfkKIGSEwLxhH6qzG-G7j9FNG7qh_xCc/exec"
+   target="_blank" rel="noopener"
+   class="service-tag"
+   style="text-decoration: none; cursor: pointer;">
+    Book Now →
+</a>
+                </div>
+            </div>
+            <!-- Office Deep Cleaning -->
+            <div class="service-card">
+                <img class="service-img" src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&auto=format&fit=crop&q=80" alt="Office deep cleaning">
+                <div class="service-content">
+                    <h3>Office Deep Cleaning</h3>
+                    <p>Sanitised workspaces, clean desks, floors, and common areas to boost productivity and health.</p>
+                    <a href="https://script.google.com/macros/s/AKfycbxJFnZBLVTKtnbfXhIErqm99bQn208yS-NYHfkKIGSEwLxhH6qzG-G7j9FNG7qh_xCc/exec"
+   target="_blank" rel="noopener"
+   class="service-tag"
+   style="text-decoration: none; cursor: pointer;">
+    Book Now →
+</a>
+                </div>
+            </div>
+            <!-- Office Boys -->
+            <div class="service-card">
+                <img class="service-img" src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&auto=format&fit=crop&q=80" alt="Office support staff">
+                <div class="service-content">
+                    <h3>Office Boys & Support</h3>
+                    <p>Reliable, trained support staff for pantry, file movement, and everyday office assistance.</p>
+                    <a href="https://wa.me/971582091906?text=Hi%20Hauskeeping%2C%20I%27d%20like%20to%20know%20more%20about%20Office%20Boys%20%26%20Support%20staffing."
+   target="_blank" rel="noopener"
+   class="service-tag"
+   style="text-decoration: none; cursor: pointer;">
+    <i class="fab fa-whatsapp" style="margin-right: 4px;"></i> Chat on WhatsApp
+</a>
+                </div>
+            </div>
+            <!-- Restaurant Deep Cleaning -->
+            <div class="service-card">
+                <img class="service-img" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600&auto=format&fit=crop&q=80" alt="Restaurant deep cleaning">
+                <div class="service-content">
+                    <h3>Restaurant Deep Cleaning</h3>
+                    <p>Kitchen degreasing, floor scrubbing, and complete hygiene solutions for food businesses.</p>
+                    <a href="https://script.google.com/macros/s/AKfycbxJFnZBLVTKtnbfXhIErqm99bQn208yS-NYHfkKIGSEwLxhH6qzG-G7j9FNG7qh_xCc/exec"
+   target="_blank" rel="noopener"
+   class="service-tag"
+   style="text-decoration: none; cursor: pointer;">
+    Book Now →
+</a>
+                </div>
+            </div>
+            <!-- Sofa & Upholstery Shampooing -->
+            <div class="service-card">
+                <img class="service-img" src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&auto=format&fit=crop&q=80" alt="Sofa and upholstery cleaning">
+                <div class="service-content">
+                    <h3>Sofa & Upholstery</h3>
+                    <p>Deep shampooing and extraction to remove stains, dust mites, and odours from sofas, chairs & curtains.</p>
+                    <a href="https://sites.google.com/view/hauskeeping-clean/home"
+   target="_blank"
+   rel="noopener"
+   class="service-tag"
+   style="text-decoration: none; cursor: pointer;">
+    Sofa Cleaning →
+</a>
+                </div>
+            </div>
+            <!-- Carpet Cleaning -->
+            <div class="service-card">
+                <img class="service-img" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&auto=format&fit=crop&q=80" alt="Carpet deep cleaning">
+                <div class="service-content">
+                    <h3>Carpet Deep Cleaning</h3>
+                    <p>Hot water extraction and specialised treatments that lift dirt and revive carpet fibres.</p>
+                    <a href="https://wa.me/971582091906?text=Hi%20Hauskeeping%2C%20I%27d%20like%20a%20quote%20for%20Carpet%20Deep%20Cleaning."
+   target="_blank" rel="noopener"
+   class="service-tag"
+   style="text-decoration: none; cursor: pointer;">
+    <i class="fab fa-whatsapp" style="margin-right: 4px;"></i> Chat on WhatsApp
+</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-us" class="why-us">
+        <div class="section-title">
+            <h2>Why Hauskeeping?</h2>
+            <p>We don't just clean — we care for your space like it's our own.</p>
+        </div>
+        <div class="features">
+            <div class="feature-item">
+                <i class="fas fa-user-check"></i>
+                <h4>Trained & Vetted</h4>
+                <p>Background-checked professionals with proper training.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-leaf"></i>
+                <h4>Eco-friendly</h4>
+                <p>Safe, biodegradable cleaning products for your family.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-clock"></i>
+                <h4>On-time</h4>
+                <p>We respect your schedule. Always punctual and prepared.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-shield-alt"></i>
+                <h4>Insured</h4>
+                <p>Full liability coverage for peace of mind during every job.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta">
+        <h2>Ready for a spotless space?</h2>
+        <p>Get a free quote today. We'll tailor a cleaning plan that fits your home, office, or restaurant perfectly.</p>
+        <a href="https://wa.me/971582091906?text=Hi%20Hauskeeping%2C%20I%27d%20like%20a%20free%20quote%20for%20cleaning%20services."
+   target="_blank"
+   rel="noopener"
+   class="btn">
+    <i class="fab fa-whatsapp" style="margin-right: 8px;"></i> Get Free Quote on WhatsApp
+</a>    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="brand-row">
+                    <img src="logo.jpg" alt="Hauskeeping logo">
+                    <span>Hauskeeping</span>
+                </div>
+                <p>Professional housekeeping and deep cleaning services for every space. We bring the shine back.</p>
+            </div>
+            <div class="footer-links">
+    <h4>Services</h4>
+    <a href="https://script.google.com/macros/s/AKfycbxJFnZBLVTKtnbfXhIErqm99bQn208yS-NYHfkKIGSEwLxhH6qzG-G7j9FNG7qh_xCc/exec" target="_blank" rel="noopener">Home Deep Cleaning</a>
+    <a href="https://script.google.com/macros/s/AKfycbxJFnZBLVTKtnbfXhIErqm99bQn208yS-NYHfkKIGSEwLxhH6qzG-G7j9FNG7qh_xCc/exec" target="_blank" rel="noopener">Office Deep Cleaning</a>
+    <a href="https://wa.me/971582091906?text=Hi%20Hauskeeping%2C%20I%27d%20like%20to%20know%20more%20about%20Office%20Boys%20staffing." target="_blank" rel="noopener">Office Boys</a>
+    <a href="https://script.google.com/macros/s/AKfycbxJFnZBLVTKtnbfXhIErqm99bQn208yS-NYHfkKIGSEwLxhH6qzG-G7j9FNG7qh_xCc/exec" target="_blank" rel="noopener">Restaurant Cleaning</a>
+    <a href="https://sites.google.com/view/hauskeeping-clean/home" target="_blank" rel="noopener">Sofa & Carpet</a>
+</div>
+            <div class="footer-contact">
+                <h4>Contact</h4>
+                <p><i class="fas fa-phone"></i> +971 582091906</p>
+                <p><i class="fas fa-envelope"></i> hauskeeping@progrowcs.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Dubai</p>
+                <p><i class="fas fa-clock"></i> Monday–Sunday: 8am – 8pm</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Hauskeeping Cleaning Services. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Smooth scroll for anchor links -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+    <script>
+        // smooth scroll code
+        document.querySelectorAll('a[href^="#"]')...
+    </script>
+
+    <script>
+        // hero slideshow code
+        (function() {
+            const slides = document.querySelectorAll('#heroSlideshow .slide');
+            const dots = document.querySelectorAll('#slideDots span');
+            if (!slides.length) return;
+
+            let current = 0;
+            let timer = null;
+
+            function showSlide(index) {
+                slides.forEach((s, i) => s.classList.toggle('active', i === index));
+                dots.forEach((d, i) => d.classList.toggle('active-dot', i === index));
+                current = index;
+            }
+
+            function nextSlide() {
+                showSlide((current + 1) % slides.length);
+            }
+
+            function startAuto() {
+                clearInterval(timer);
+                timer = setInterval(nextSlide, 4000);
+            }
+
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    showSlide(parseInt(dot.dataset.index));
+                    startAuto();
+                });
+            });
+
+            startAuto();
+        })();
+    </script>
+</body>
+</html>
